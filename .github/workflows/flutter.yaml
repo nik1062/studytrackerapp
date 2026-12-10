@@ -3,8 +3,14 @@ name: Flutter CI/CD
 on:
   push:
     branches: [ "main" ]
+    paths-ignore:
+      - 'LICENSE'
+      - '**.md'
   pull_request:
     branches: [ "main" ]
+    paths-ignore:
+      - 'LICENSE'
+      - '**.md'
 
 jobs:
   build:
@@ -24,7 +30,6 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.0'
           channel: 'stable'
 
       - name: Verify Flutter
@@ -56,4 +61,3 @@ jobs:
         with:
           name: release-aab
           path: build/app/outputs/bundle/release/app-release.aab
-
